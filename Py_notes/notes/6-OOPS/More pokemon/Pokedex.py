@@ -37,8 +37,14 @@ print(f"Total Pokemon Imported: {len(pokedex)}")
 '''
 
 pdb = input("what pokemon are you looking for ")
-if pdb in pokedex:
-    print("true")
 
-else: print("false")
+while pdb != "quit":
+    for eachPokemon in pokedex:
+        if pdb == eachPokemon.species:
+            print(f"{eachPokemon.species} is level {eachPokemon.level} and has the following attacks:")
+            for eachMove in eachPokemon.moves:
+                print(eachMove)
+    pdb = input("what pokemon are you looking for ")
+
+else: print("Thank you for using the pokedex, goodbye")
 
