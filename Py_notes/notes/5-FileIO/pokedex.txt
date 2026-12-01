@@ -1,0 +1,5 @@
+1,raichu
+,50
+,2,charmander,32
+,3,bulbasaur,130
+,4,squirtle,10
