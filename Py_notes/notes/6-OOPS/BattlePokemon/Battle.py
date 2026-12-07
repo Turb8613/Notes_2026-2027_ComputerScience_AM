@@ -59,8 +59,10 @@ while not player.isFainted() and not cpu.isFainted():
     print("\n" + str(player))
     print(str(cpu))
 
+    print("Loaded Pokemon module:", Pokemon.__file__)
+    print("Returned attacks:", player.getAttacks())
     # Player's Turn
-    move_list = list(player.getAttacks().keys())
+    move_list = list(player.getAttacks())
     print("\nYour Attacks:")
     for i in range(len(move_list)):
         move_name = move_list[i]

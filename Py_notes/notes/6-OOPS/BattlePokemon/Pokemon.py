@@ -20,8 +20,7 @@ class Pokemon:
         pass
 
     def getAttacks(self):
-        # TODO 2: Return this Pokemon's attacks dictionary
-        pass
+        return self.attacks
 
     def isFainted(self):
         # TODO 3: Return True if self.hp is less than or equal to 0, otherwise False
