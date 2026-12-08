@@ -3,7 +3,8 @@
 #global variable
 masterOrderList=[]
 entireOrderTotal=0
-
+orderagain="y"
+order=0
 #functions
 #replace all input() with new version to check for correct answers
 def userInput(q,a):
@@ -56,51 +57,34 @@ while(orderagain=="y"):
     order.append(choice)               #appending or adding to the order their popcorn order
     print(f"subtotal: ${subtotal:.2f}")    #:.2f means 2 floating points
 
-    #iteration 3 - candy
-    flavors=""
-    candy = input("Do you want any candy? (y/n)")
-    if candy == "y":
-        candy = input('''
-    What type of candy would you like?
-        (m) M&M's - 2.50
-        (s) Skittles - 2.50
-        (w) World's Finest Chocolate Bars - 2
-        (r) Reece's - 2
-        (g) Nerds gummi clusters - 3
+#Burgers
+    Pattys=""
+    burger = userInput("Do you want a burger? (y/n)", ["y", "n"])
+    if burger == "y":
+        burger = input('''
+    What type of burger would you like?
+    Krabby Patty        - 1.25 (S)
+    Double Krabby Patty - 2.00 (D)
+    Triple Krabby Patty - 3.00 (T)
     ''')
+    if burger == "S":
+        Subtotal += 1.25
+        Pattys = "Krabby Patty"
 
-        if candy == "m" or candy == "s":
-            subtotal +=2.5
-            if candy == "m":
-                flavors = '''
-        (pl) plain 
-        (pe) peanut 
-        (pb) peanut butter
-        (mi) mini
-                '''
-            else:
-                flavors='''
-        (r) regular
-        (t) tropical
-                '''
-                
-        elif candy in "wr":
-            subtotal +=2
-            if candy == "w":
-                flavors = '''
-        (wa) wafer
-        (mc) milk chocolate
-        (dc) dark chocolate
-        (al) almonds
-        (ca) caramel
-            '''
-        elif candy == "n":
-            subtotal+=3
 
-        if flavors != "":
-            candy=input(f"Which flavor? {flavors}")
-    order.append(candy)
-    print(f"subtotal: ${subtotal:.2f}")    #:.2f means 2 floating points  
+    elif burger == "D":
+        Subtotal += 2.00
+        Pattys = "Double Krabby Patty"
+
+
+    elif burger == "T":
+        Subtotal += 3.00
+        Pattys = "Triple Krabby Patty"
+
+cheese = userInput("would you like to add cheese to your burger? (y/n)", ["y", "n"])
+if cheese == "y":  
+    subtotal += 0.25
+
 
 
     #iteration 4 - butter
@@ -132,3 +116,4 @@ while(orderagain=="y"):
             total    = {(subtotal * 1.07):.2f}
     ''')
     orderagain=input("Need another order? (y/n)")
+    order+=1
