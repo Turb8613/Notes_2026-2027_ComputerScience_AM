@@ -1,5 +1,5 @@
 #import
-from distaceConversion import * #*=everything
+from Py_notes.notes.Semester_1.Finals.Coverter.distaceConversion import * #*=everything
 #from file import f(x)
 
 
